@@ -26,13 +26,13 @@ Once you have that, you can visually debug what is happening and find the proble
 
 You can find instructions for setting up a development environment and visual debugging here:
 
-https://github.com/madmachinations/home-assistant-alexa-shopping-list/wiki/Development-environment
+https://github.com/raidolo/home-assistant-alexa-shopping-list/wiki/Development-environment
 
 ## Step 3 - Post on the community support discussion board
 
 If you're still stuck, or you don't understand an instruction, make a post on the community discussion board here:
 
-https://github.com/madmachinations/home-assistant-alexa-shopping-list/discussions/categories/community-support
+https://github.com/raidolo/home-assistant-alexa-shopping-list/discussions/categories/community-support
 
 ## Step 4 - If something is clearly broken or the other steps haven't worked
 

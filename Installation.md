@@ -39,7 +39,7 @@ There are a few different ways to install the server:
 
 You can find pre-built containers on docker hub here:
 
-https://hub.docker.com/r/madmachinations/ha-alexa-shopping-list-sync
+https://hub.docker.com/r/raidolo/ha-alexa-shopping-list-sync
 
 These have been built for x86_64 and arm64 environments.
 
@@ -48,7 +48,7 @@ These have been built for x86_64 and arm64 environments.
 You can run the server directly in docker with a command like this:
 
 ```
-docker run -d --restart unless-stopped -v /path/on/host:/config madmachinations/ha-alexa-shopping-list-sync:latest
+docker run -d --restart unless-stopped -v /path/on/host:/config raidolo/ha-alexa-shopping-list-sync:latest
 ```
 
 Making sure to replace `/path/on/host` with a valid path where the server can persist some files.
@@ -60,7 +60,7 @@ version: '3.8'
 
 services:
   ha_alexa_shopping_list:
-    image: madmachinations/ha-alexa-shopping-list-sync:latest
+    image: raidolo/ha-alexa-shopping-list-sync:latest
     restart: unless-stopped
     volumes:
       - /path/on/host:/config
@@ -74,7 +74,7 @@ If you are using HASS / HomeAssistant OS - There is a HASS Add-on of the server.
 
 Add this repository to your HASS installation, and then install the alexa shopping list add-on:
 
-`https://github.com/madmachinations/home-assistant-alexa-shopping-list-hass`
+`https://github.com/raidolo/home-assistant-alexa-shopping-list-hass`
 
 ### Build your own container image
 
@@ -147,7 +147,7 @@ You run it on your laptop or whatever computer you are sat on right now, and it 
 
 You can download each version of the project files on the releases page here:
 
-https://github.com/madmachinations/home-assistant-alexa-shopping-list/releases
+https://github.com/raidolo/home-assistant-alexa-shopping-list/releases
 
 You probably want whatever the latest one is.
 
