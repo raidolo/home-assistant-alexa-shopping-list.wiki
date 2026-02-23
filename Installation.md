@@ -205,3 +205,24 @@ The custom component connects to the server and uses it to keep your HA shopping
 5) The first config screen will ask you to enter the IP address and port number of the server we installed earlier. Enter your IP address, and the default port is 4000. Press next and the component will check if it can connect.
 6) Once a successful connection is established to the server, it will ask you how frequently you want to synchronise the shopping list in minutes. I am running mine every 60 minutes. There is also a server which you can call at any time to force it to synchronise now. Choose a figure that is reasonable, don't spam it.
 7) That's it! After a few moments, your HA shopping list should be replaced with whatever is on your alexa shopping list.
+
+## Step 4 - Lovelace Dashboard Integration (Optional)
+
+The integration exposes several useful entities and actions that you can add to your Home Assistant dashboard using standard Lovelace cards:
+
+### Available Entities
+
+- **`binary_sensor.alexa_shopping_list_authenticated`**: This binary sensor indicates whether the connection to Amazon is currently valid (`on`) or if the session has expired and requires re-authentication (`off`). You can add this to an Entities card to monitor the login status.
+- **`sensor.alexa_shopping_list_sync`**: This sensor displays the exact date and time (timestamp) of the last successful synchronization with the Amazon servers. This is helpful to check if your list is actually up-to-date.
+
+### Manual Synchronization Action
+
+If you need to force an immediate sync outside of your configured polling interval, you can use the `alexa_shopping_list.sync` action (previously called service). 
+
+You can easily trigger this action directly from your dashboard by creating a simple Button card:
+
+1. Add a **Button** card to your dashboard.
+2. In the card configuration, set the **Tap Action** to `Perform action`.
+3. Select `Alexa Shopping List: Sync` as the action to call.
+
+This setup allows you to keep an eye on the integration status and manually trigger a sync whenever you add items externally and want them to appear in Home Assistant immediately.
