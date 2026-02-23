@@ -177,7 +177,7 @@ When the client starts it immediately tries to connect to the server. If it can 
 
 If the server is _not_ yet configured, the configuration process will start:
 
-1) The first thing it will ask, is what domain name do you access the amazon website through. The default value is `amazon.co.uk`, because I'm British, so... it is what it is. This has only been tested on amazon.co.uk so far.
+1) The first thing it will ask, is what domain name do you access the amazon website through. The default value is `amazon.co.uk`, because the original fork by madmachinations was set up this way. However, the server has also been successfully tested with `amazon.it`.
 2) Next it will check if the server is logged into your account on the amazon website, which it won't be. So it will begin the authentication process.
 3) It will ask you if you want to download chromium browser, type `Y` and press enter to continue. After a few moments it should have downloaded and extracted the files it needs.
 4) It will tell you that next a browser window will open on the amazon website, that you must login, and KEEP THE BROWSER WINDOW OPEN. Then return to the terminal window when you have logged into your amazon account successfully. Type `Y` and press enter to acknowledge the instructions and open the browser.
