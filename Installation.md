@@ -243,3 +243,12 @@ You can easily trigger this action directly from your dashboard by creating a si
 3. Select `Alexa Shopping List: Sync` as the action to call.
 
 This setup allows you to keep an eye on the integration status and manually trigger a sync whenever you add items externally and want them to appear in Home Assistant immediately.
+
+If you'd like to see the successful execution of this action in your Home Assistant logs (Settings > System > Logs), you need to enable `info` or `debug` level logging for this integration in your `configuration.yaml` file, as the default level is often `warning` or `error`. Add the following configuration and restart Home Assistant:
+
+```yaml
+logger:
+  default: info
+  logs:
+    custom_components.alexa_shopping_list: info
+```
