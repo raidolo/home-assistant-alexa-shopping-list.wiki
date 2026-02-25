@@ -198,13 +198,30 @@ If it is synchronising regularly, this session should just stay alive. But it's 
 
 The custom component connects to the server and uses it to keep your HA shopping list synchronised.
 
+### Method 1: Connecting via HACS (Recommended)
+
+The easiest way to install and keep the custom component updated is through HACS (Home Assistant Community Store).
+
+1) Open Home Assistant and navigate to **HACS** > **Integrations**.
+2) Click the three dots (overflow menu) in the top right corner and select **Custom repositories**.
+3) In the "Repository" field, paste this URL: `https://github.com/raidolo/home-assistant-alexa-shopping-list`
+4) In the "Category" dropdown, select **Integration**.
+5) Click **Add**. The repository will now appear in your HACS list.
+6) Search for **Alexa Shopping List** in HACS and click **Download**.
+7) Restart Home Assistant and wait for it to reload.
+8) In HA, go to **Settings** > **Devices & Services** and press **Add integration**. Find `Alexa Shopping List` and click on that to start the configuration process.
+9) The first config screen will ask you to enter the IP address and port number of the server we installed earlier. Enter your IP address, and the default port is 4000. Press next and the component will check if it can connect.
+10) Once a successful connection is established to the server, it will ask you how frequently you want to synchronise the shopping list in minutes. I am running mine every 60 minutes. There is also a service which you can call at any time to force it to synchronise now. Choose a figure that is reasonable, don't spam it.
+11) That's it! After a few moments, your HA shopping list should be replaced with whatever is on your alexa shopping list.
+
+### Method 2: Manual Installation (Fallback)
+
+If you do not use HACS, you can install the custom component manually:
+
 1) In your HA config directory, make sure there is a folder called `custom_components`. Create it if it does not exist.
 2) Copy the `alexa_shopping_list` folder out of `custom_components` folder in this projects files, which you downloaded earlier to use the client. Paste the `alexa_shopping_list` folder into _your HA's_ `custom_components` folder.
-3) Restart Home Assistant and wait for it to reload
-4) In HA, go to Settings > Devices & Integrations and press Add integration. Find `Alexa Shopping List` and click on that to start the configuration process
-5) The first config screen will ask you to enter the IP address and port number of the server we installed earlier. Enter your IP address, and the default port is 4000. Press next and the component will check if it can connect.
-6) Once a successful connection is established to the server, it will ask you how frequently you want to synchronise the shopping list in minutes. I am running mine every 60 minutes. There is also a server which you can call at any time to force it to synchronise now. Choose a figure that is reasonable, don't spam it.
-7) That's it! After a few moments, your HA shopping list should be replaced with whatever is on your alexa shopping list.
+3) Restart Home Assistant and wait for it to reload.
+4) Follow steps 8-11 from the HACS method above to configure the integration.
 
 ## Step 4 - Lovelace Dashboard Integration (Optional)
 
