@@ -2,7 +2,46 @@ So it's all gone wrong huh?
 
 Please read the following sections for how best to proceed:
 
-## Step 1 - Burn it down
+## Step 1 - Enable debug logging first
+
+Before doing anything else, enable debug logging so you can capture useful diagnostics.
+
+If you are using the Home Assistant Add-on:
+- Open the add-on configuration.
+- Set `ALEXA_SHOPPING_LIST_DEBUG` to `true`.
+- Set `ALEXA_SHOPPING_LIST_DEBUG_LOG_PATH` to a persistent path (for example `/config/debug.log`).
+- Restart the add-on.
+
+If you are running with Docker/manual environment variables:
+- Set `ALEXA_SHOPPING_LIST_DEBUG=1`
+- Set `ALEXA_SHOPPING_LIST_DEBUG_LOG_PATH=/path_to/debug.log`
+- Restart the container/process.
+
+Example Docker command:
+
+`docker run -d --restart unless-stopped --name server -p 4000:4000 -v /path_to_config:/config -e ALEXA_SHOPPING_LIST_DEBUG=true -e ALEXA_SHOPPING_LIST_DEBUG_LOG_PATH=/config/debug.log raidolo/ha-alexa-shopping-list-sync:latest`
+
+Example Docker Compose:
+
+```yaml
+version: '3.8'
+
+services:
+  ha_alexa_shopping_list:
+    image: raidolo/ha-alexa-shopping-list-sync:latest
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - /path/on/host:/config
+    environment:
+      - ALEXA_SHOPPING_LIST_DEBUG=true
+      - ALEXA_SHOPPING_LIST_DEBUG_LOG_PATH=/config/debug.log
+```
+
+Then reproduce the issue and collect both the add-on/container logs and the debug log file.
+
+## Step 2 - Burn it down
 
 Purge everything.
 
@@ -18,23 +57,23 @@ Reboot your system, and go through the setup steps again.
 
 **MAKE SURE YOU MEET THE INSTALLATION REQUIREMENTS**
 
-## Step 2 - Try visually debugging if you can
+## Step 3 - Try debugging if you can
 
 If you have some technical skills, you can set up a development environment for the client and server on your PC.
 
-Once you have that, you can visually debug what is happening and find the problem.
+Once you have that, you can run the server in debug mode and collect detailed logs to identify the problem.
 
-You can find instructions for setting up a development environment and visual debugging here:
+You can find instructions for setting up a development environment and debug logging here:
 
 https://github.com/raidolo/home-assistant-alexa-shopping-list/wiki/Development-environment
 
-## Step 3 - Post on the community support discussion board
+## Step 4 - Post on the community support discussion board
 
 If you're still stuck, or you don't understand an instruction, make a post on the community discussion board here:
 
 https://github.com/raidolo/home-assistant-alexa-shopping-list/discussions/categories/community-support
 
-## Step 4 - If something is clearly broken or the other steps haven't worked
+## Step 5 - If something is clearly broken or the other steps haven't worked
 
 If you've read all the documentation and been through the setup steps twice, and you're getting an weird error or strange behaviour - then you can go further.
 

@@ -36,9 +36,9 @@ You can run the client with `python client.py`
 
 When you run the client it will be like any other installation. It will attempt to connect to the server and take you through the configuration process.
 
-## Visual Debugging
+## Debugging
 
-If you are having a problem where you cannot get an installation to work, or have some other issue, you can disable headless mode and see what is happening when the server is using the amazon site.
+If you are having a problem where you cannot get an installation to work, or have some other issue, you can enable debug logging to capture additional Chrome/ChromeDriver diagnostics while the server interacts with the Amazon site.
 
 This assumes you have setup the local server development environment as described in Step 2.
 
@@ -48,7 +48,9 @@ Next, set this environment variable like so:
 
 `export ALEXA_SHOPPING_LIST_DEBUG=1`
 
+`export ALEXA_SHOPPING_LIST_DEBUG_LOG_PATH=/path_to/debug.log`
+
 Now, start up your local server again with `python server.py`.
 
-You can now run the client and talk to the server as normal. But all functionality which involves talking to the amazon website will open a chrome/chromium window and you can see what is happening at the point where what you are investigating goes wrong.
+You can now run the client and talk to the server as normal. Browser automation runs in headless mode, so no Chrome/Chromium window is shown; any related Chrome errors will be written to the file specified in `ALEXA_SHOPPING_LIST_DEBUG_LOG_PATH`.
 
